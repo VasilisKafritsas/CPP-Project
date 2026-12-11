@@ -22,6 +22,7 @@
     <li>
       <a href="#about-the-project">About The Project</a>
       <ul>
+        <li><a href="#key-takeaways--engineering-learnings">Key Takeaways &amp; Engineering Learnings</a></li>
         <li><a href="#key-features">Key Features</a></li>
         <li><a href="#project-structure">Project Structure</a></li>
         <li><a href="#built-with">Built With</a></li>
@@ -31,13 +32,14 @@
       <a href="#getting-started">Getting Started</a>
       <ul>
         <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#installation">Installation & Compilation</a></li>
+        <li><a href="#installation--compilation">Installation &amp; Compilation</a></li>
       </ul>
     </li>
-    <li><a href="#gameplay--usage">Gameplay & Usage</a></li>
+    <li><a href="#gameplay--usage">Gameplay &amp; Usage</a></li>
     <li><a href="#contributing">Contributing</a></li>
     <li><a href="#license">License</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a href="#authors">Authors</a></li>
     <li><a href="#acknowledgments">Acknowledgments</a></li>
   </ol>
 </details>
