@@ -1,19 +1,7 @@
-Πρώτο μέλος :
-Βασίλης Καφρίτσας
-1115202100060
-sdi2100060@di.uoa.gr
-2ο έτος
-
-Δεύτερο μέλος :
-Ιουλία Οσανττσίβ
-1115202100130
-sdi2100130@di.uoa.gr
-2ο έτος
-
 <!-- Improved compatibility of back to top link: See: https://github.com/othneildrew/Best-README-Template/pull/73 -->
 <a id="readme-top"></a>
 
-<h3 align="center">Werewolves VS Vampires</h3>
+<h1 align="center">Werewolves VS Vampires</h1>
 
   <p align="center">
     A C++ grid-based simulation and interactive game including Vampires against Werewolves on a procedurally generated terrain with a player-controlled observer avatar.
@@ -47,7 +35,6 @@ sdi2100130@di.uoa.gr
       </ul>
     </li>
     <li><a href="#gameplay--usage">Gameplay & Usage</a></li>
-    <li><a href="#roadmap">Roadmap</a></li>
     <li><a href="#contributing">Contributing</a></li>
     <li><a href="#license">License</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -59,6 +46,13 @@ sdi2100130@di.uoa.gr
 ## About The Project
 
 `Werewolves VS Vampires` is a C++ Object-Oriented Programming project based on the spring 2022 *Object-Oriented Programming* assignment. It models a dynamic 2D world of dimensions `(x, y)` populated by **Vampire** and **Werewolf** factions alongside a **player avatar** who supports one faction without attacking or being attacked.
+
+### Key Takeaways & Engineering Learnings
+
+- **Inheritance & Class Hierarchies:** Structured domain models around base classes (`Entity` and `Obstacle`) with specialized derived classes (`Vampire`, `Werewolf`, `Avatar`, and `Tree`, `Lake`, `Potion`) to share common state and constructors while keeping faction- and item-specific behavior separated.
+- **Encapsulation & Controlled Access:** Protected internal attributes (such as `health`, `strength`, `defense`, `healing`, and `avatar_potions`) with getters/setters and `protected` position state, using `friend` declarations selectively where cross-class interaction (`Werewolf`/`Vampire` access to `Entity` members and `Avatar::pickUp` updating a `Potion`) is needed.
+- **Polymorphism & Overriding:** Declared a `virtual void heal()` method on `Entity` and overrode it across derived types (`Vampire::heal()`, `Werewolf::heal()`, `Avatar::heal()`) to handle type-specific healing actions through a shared interface.
+- **Simulation Loop, Sorting & Code Organization:** Coordinated frame-based day/night cycles, turn-based movement and collision checks, proximity combat/healing rules, bubble-sorting entity/obstacle positions for grid rendering, and multi-file C++ organization across headers, implementations, and `main.cpp`.
 
 ### Key Features
 
@@ -75,7 +69,7 @@ sdi2100130@di.uoa.gr
   * Day and night alternate over gameplay.
   * The player starts with `1` magic healing potion and can pick up additional potions placed on the map (`+1` potion).
   * The player can heal all members of their supported faction when holding potions during the faction's active window (**day** for Vampires, **night** for Werewolves).
-* **Interactive Controls, Pause & Status View:** Move the avatar with keyboard input, pause simulation flow to inspect live stats (active Vampires, active Werewolves, and held magic potions), or quit at any time.
+* **Interactive Controls, Pause & Status View:** Move the avatar with `WASD` or Arrow keys, trigger faction-wide healing with `H` during the matching day/night phase, pause with `P` to inspect active Vampires, active Werewolves, and held magic potions, or quit with `Spacebar`.
 
 ### Project Structure
 
@@ -128,21 +122,18 @@ Follow these steps to build and run the project locally.
    ./main
    ```
 2. Enter the desired map dimensions `(x, y)` at startup and choose whether to support **Vampires** or **Werewolves**.
-3. Use keyboard controls to move your avatar (`V` or `W` marker depending on supported faction) across passable terrain, collect magic healing potions, and trigger faction-wide healing during the matching day/night phase.
-4. Use the pause/quit options during play to inspect active Vampire/Werewolf counts and potion inventory, or end the session.
+3. Move your avatar (`V` or `W` marker depending on supported faction) across passable terrain, collect magic healing potions from the map, and trigger faction-wide healing during the matching day/night phase.
+4. Pause to inspect active Vampire/Werewolf counts and held potions, or stop the game at any time.
 
-*(Update this section with the exact keybindings and binary name implemented in `main.cpp` and `Makefile`.)*
+### Controls & Keybinds
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- ROADMAP -->
-## Roadmap
-
-- [ ] Add configurable simulation speed and step-by-step turn logging
-- [ ] Expand unit/integration tests for combat damage, healing bounds, and boundary checks
-- [ ] Add optional save/replay or richer terminal/UI rendering
-
-See the [open issues](https://github.com/VasilisKafritsas/CPP-Project/issues) for a full list of proposed features (and known issues).
+- **Move Up:** `W` or `Up Arrow`
+- **Move Down:** `S` or `Down Arrow`
+- **Move Left:** `A` or `Left Arrow`
+- **Move Right:** `D` or `Right Arrow`
+- **Heal Supported Faction:** `H` (heals the supported faction during its matching phase—day for Vampires, night for Werewolves—when magic potions are available)
+- **Pause & View Status:** `P` (pauses simulation flow and displays active Vampires, active Werewolves, and held magic potions)
+- **Stop / Quit Game:** `Spacebar` or when either faction reaches zero active members
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -156,7 +147,15 @@ Contributions, issues, and feature requests are welcome. Feel free to check the 
 <!-- LICENSE -->
 ## License
 
-Distributed under the `[project_license]` License. See `LICENSE.txt` for more information.
+This project is released under **The Unlicense** (`LICENSE.txt`).
+
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software, either in source code form or as a compiled binary, for any purpose, commercial or non-commercial, and by any means.
+
+In jurisdictions that recognize copyright laws, the author or authors of this software dedicate any and all copyright interest in the software to the public domain. We make this dedication for the benefit of the public at large and to the detriment of our heirs and successors. We intend this dedication to be an overt act of relinquishment in perpetuity of all present and future rights to this software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -166,6 +165,13 @@ Distributed under the `[project_license]` License. See `LICENSE.txt` for more in
 Vasilis Kafritsas - [@VasilisKafritsas](https://github.com/VasilisKafritsas) - vasiliskafri@gmail.com
 
 Project Link: [https://github.com/VasilisKafritsas/CPP-Project](https://github.com/VasilisKafritsas/CPP-Project)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Authors
+
+- **Βασίλης Καφρίτσας** (`sdi2100060@di.uoa.gr`) — Department of Informatics and Telecommunications, NKUA
+- **Ιουλία Οσανττσίβ** (`sdi2100130@di.uoa.gr`) — Department of Informatics and Telecommunications, NKUA
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
